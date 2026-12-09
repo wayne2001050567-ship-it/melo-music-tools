@@ -113,7 +113,7 @@ export function validateScore(data) {
   const chordLibrary=data.chordLibrary===undefined?[]:data.chordLibrary;
   if(!Array.isArray(chordLibrary)||chordLibrary.length>128||chordLibrary.some(c=>!short(c,32)||!c.trim()||c!==c.trim()))fail('預備和弦清單無效，請使用最多 128 個、各不超過 32 字的名稱。');
   if(!m||!['title','subtitle','composer','lyricist'].every(k=>short(m[k]))||!(MAJOR_KEYS.includes(m.key)||MINOR_KEYS.includes(m.key))||!validMeter(m)||!integer(m.tempo,30,240)) fail('曲目資訊無效。');
-  if(!s||!integer(s.barsPerLine,1,6)||!integer(s.noteSize,22,36)||!integer(s.lineGap,0,48)||!integer(s.lyricSize,14,24)) fail('版面設定無效。');
+  if(!s||!integer(s.barsPerLine,1,6)||!integer(s.noteSize,14,36)||!integer(s.lineGap,-4,48)||!integer(s.lyricSize,14,24)) fail('版面設定無效。');
   if(!Array.isArray(measures)||!measures.length||measures.length>200) fail('專案需有 1～200 小節。');
   const ids=new Set();
   const checkId=id=>{if(!short(id,100)||!id||ids.has(id)) fail('專案元素識別碼無效或重複。');ids.add(id);};

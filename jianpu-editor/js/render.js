@@ -96,10 +96,12 @@ export function layoutScore(doc) {
     const noteTop=Math.min(-14*scale,...notes.filter(n=>hasPitch(n)&&n.octave>0).map(n=>(-17-(n.octave-1)*OCTAVE_DOT_GAP-2)*scale),...notes.filter(n=>hasPitch(n)&&n.accidental).map(()=>-30*scale));
     const arcTop=Math.min(noteTop,...(row.tupletSegments.length?[-55*scale]:[]),...row.arcSegments.map(s=>s.offset-s.h));
     row.chordOffset=arcTop-12;
-    row.sectionOffset=row.chordOffset-29;
     const hasHarmony=row.specs.some(s=>s.harmony.length),hasSection=Boolean(row.specs[0].bar.section);
     // Bounds include only symbols actually present, with a small collision margin.
-    row.top=hasSection?row.sectionOffset-15:hasHarmony?row.chordOffset-18:arcTop-3;
+    row.top=hasHarmony?row.chordOffset-18:arcTop-3;
+    // Stack the section badge above actual content, without an empty chord lane.
+    row.sectionOffset=row.top-10;
+    if(hasSection)row.top-=30;
     const musicBottom=Math.max(17*scale,...notes.map(n=>(n.value>=8?27+(beamLevels(n)-1)*6:17)*scale),...notes.filter(n=>hasPitch(n)&&n.octave<0).map(n=>(lowDotY(n)+(Math.abs(n.octave)-1)*OCTAVE_DOT_GAP+2)*scale));
     row.hasFirst=notes.some(n=>n.lyrics[0]||n.extends[0]);
     row.hasSecond=notes.some(n=>n.lyrics[1]||n.extends[1]);
@@ -189,7 +191,13 @@ export function renderScore(doc,{selectedId,selectedIds=[],selectedBar,timeCurso
           g.append(text(x+4,y+Math.max(row.top+10,row.chordOffset-23),String(doc.measures.indexOf(bar)+1),10,{fill:total(bar)!==expectedTicks(doc,bar)?'#b44537':'#9b9a94',class:'editor-only'}));
         }
         if(spec.meterCaption)g.append(text(x+4,y+row.contentTop+14,spec.meterCaption,13,{'font-weight':600,class:'meter-change'}));
-        if(bar.section)g.append(text(x+4,y+row.sectionOffset,bar.section,15,{'font-weight':700}));
+        if(bar.section){
+          const labelWidth=Math.min(measure(bar.section,16,700)+20,PAGE.width-PAGE.margin-x-20),labelX=x+20;
+          g.append(svg('rect',{x:labelX,y:y+row.sectionOffset-17,width:labelWidth,height:24,rx:4,fill:'#eee7dc',class:'section-badge'}));
+          const attrs={'font-weight':700,fill:'#59452f',class:'section-label'};
+          if(measure(bar.section,16,700)>labelWidth-20){attrs.textLength=labelWidth-20;attrs.lengthAdjust='spacingAndGlyphs';}
+          g.append(text(labelX+10,y+row.sectionOffset,bar.section,16,attrs));
+        }
         const index=row.specs.indexOf(spec),next=row.specs[index+1];
         if(index===0)drawBoundary(g,x,y,'normal',bar.leftBarline??'normal',scale);
         drawBoundary(g,x+width,y,bar.barline,next?.bar.leftBarline??'normal',scale);
