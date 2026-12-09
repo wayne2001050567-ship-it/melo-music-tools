@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>和弦庫介面檢視</title><style>body{margin:0}iframe{width:100vw;height:100vh;border:0;display:block}</style><iframe id="app" title="和弦庫介面"></iframe><script>
+// Use a disposable profile: this fixture writes a sample draft.
+const frame=document.getElementById('app');frame.onload=()=>{const d=frame.contentDocument;d.getElementById('tab-harmony').click();d.getElementById('preparedChords').value='C Am F G C/E Dm7 G7';d.getElementById('saveChordLibraryBtn').click();[...d.getElementById('chordChoices').children].find(b=>b.textContent==='Dm7').click();};frame.src='../';
+</script></html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迷錄簡譜編輯器 — MELO.</title>
+<meta name="description" content="製作旋律簡譜、對齊歌詞與和弦，儲存專案並列印 PDF。">
+<link rel="icon" href="../chord-randomizer/images/melo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="identity"><a class="brand" href="../index.html" aria-label="回到迷錄工具箱">MELO.</a><span class="divider"></span><div><h1>簡譜編輯器</h1></div></div>
+  <nav class="file-actions" aria-label="專案操作">
+    <button id="newBtn">新建</button><button id="demoBtn">示範曲</button><button id="openBtn">開啟</button><button id="saveBtn">儲存</button><button id="saveAsBtn">另存新檔</button><button id="pngBtn">匯出 PNG</button><button id="printBtn" class="primary">列印 / PDF ↗</button><button id="helpBtn" class="manual-button" aria-label="說明書與快捷鍵">說明書／快捷鍵</button>
+    <input type="file" id="fileInput" accept=".melojianpu,.json" hidden>
+  </nav>
+</header>
+<div class="workspace">
+<aside class="sidebar" aria-label="編輯面板">
+  <div class="panel-tabs" hidden role="tablist" aria-label="編輯分類">
+    <button id="tab-melody" role="tab" aria-controls="panel-melody" aria-selected="true">旋律與歌詞</button>
+    <button id="tab-harmony" role="tab" aria-controls="panel-harmony" aria-selected="false" tabindex="-1">和弦與小節</button>
+    <button id="tab-details" role="tab" aria-controls="panel-details" aria-selected="false" tabindex="-1">曲目與版面</button>
+  </div>
+  <div class="panel-scroll">
+<div id="panel-melody" role="tabpanel" aria-labelledby="tab-melody">  <section class="panel-section">
+    <div class="section-title"><h2 id="notePanelTitle">旋律編輯</h2><span id="selectionLabel" class="badge">未選取</span></div>
+    
+    <div data-panel-mode="melody">
+    <label>輸入方式<select id="inputMode"><option value="replace" selected>改音並停留</option><option value="insert">插入音符</option><option value="overwrite">改音後前進</option></select></label>
+    <div id="pitchKeys" class="pitch-keys" role="group" aria-label="音符輸入"></div>
+    <button id="percussionBtn" class="full">× 打音（*）</button>
+    <details class="paste-details"><summary>節奏型與三連音</summary>
+    <label>快捷節奏型<select id="rhythmPattern"></select></label><button id="insertRhythmBtn" class="full">插入節奏型</button>
+    <div class="two"><label>三連音符值<select id="tupletUnit"><option value="8">八分三連音</option><option value="4">四分三連音</option></select></label><div class="tuplet-buttons"><button id="makeTupletBtn">將選取音符設為三連音</button><button id="dissolveTupletBtn">解除所屬三連音</button></div></div>
+    
+    <div class="button-row"><button id="rhythmDemoBtn">Slow Rock 示範</button><button id="compoundDemoBtn">12/8 示範</button></div>
+    </details>
+    <div class="two"><label>時值<select id="duration"><option value="1">全音符</option><option value="2">二分音符</option><option value="4" selected>四分音符</option><option value="8">八分音符</option><option value="16">十六分音符</option><option value="32">三十二分音符</option></select></label><label>八度<select id="octave"><option value="-3">低三個八度</option><option value="-2">低兩個八度</option><option value="-1">低八度</option><option value="0" selected>中音</option><option value="1">高八度</option><option value="2">高兩個八度</option><option value="3">高三個八度</option></select></label></div>
+    <div class="two"><label>選取音符<select id="degree"><option value="0">0 休止符</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="x">× 打音（*）</option></select></label><label>升降記號<select id="accidental"><option value="">無</option><option value="#">♯ 升</option><option value="b">♭ 降</option><option value="n">♮ 還原</option></select></label></div>
+    <div class="checks"><label><input type="checkbox" id="dotted">附點</label><label><input type="checkbox" id="breakBeam">從此斷開節奏線</label></div>
+    </div>
+    <div data-panel-mode="lyric" hidden>
+    <div class="two"><label>第一段歌詞<input id="lyric1" maxlength="40" placeholder="此音的歌詞"></label><label>第二段歌詞<input id="lyric2" maxlength="40" placeholder="此音的歌詞"></label></div>
+    <div class="checks"><label><input type="checkbox" id="continuousLyrics">連續輸詞</label></div>
+    <div class="button-row"><button id="lyricPrevBtn">← 上一歌詞音</button><button id="lyricNextBtn">下一歌詞音 →</button></div>
+    <div class="checks"><label><input type="checkbox" id="extend1">第一段延伸線</label><label><input type="checkbox" id="extend2">第二段延伸線</label></div>
+    </div>
+    <div data-panel-mode="melody">
+    <div class="button-row"><button id="slurBtn">圓滑線</button><button id="tieBtn">延音線</button><button id="removeSpanBtn">移除弧線</button></div>
+    <button id="deleteNoteBtn" class="text-danger full">刪除音符</button>
+    </div>
+    <details class="paste-details" data-panel-mode="lyric" hidden><summary>貼上整段歌詞</summary><label>歌詞段數<select id="pasteVerse"><option value="0">第一段</option><option value="1">第二段</option></select></label><label>逐音分配<textarea id="pasteLyrics" rows="3" placeholder="中文逐字分配；英文以空白分詞。用 _ 表示延伸。"></textarea></label><button id="applyLyricsBtn" class="full">從目前音符開始套用</button></details>
+  </section>
+  <section class="panel-section" data-panel-mode="melody">
+    <div class="section-title"><h2>片段複製</h2><button id="clearRangeBtn" class="small">取消範圍</button></div>
+    <p id="rangeLabel" class="selection-summary">未選取片段</p>
+    <div class="button-row"><button id="copyFragmentBtn">複製片段</button><button id="pasteFragmentBtn" disabled>貼到本小節後</button></div>
+    
+  </section>
+</div>
+<div id="panel-harmony" role="tabpanel" aria-labelledby="tab-harmony" hidden>
+  <section id="chordDock" class="chord-dock" aria-label="和弦編輯" hidden>
+    <p id="chordCursorLabel" class="chord-placement" role="status"></p>
+    <div class="chord-navigation"><label>移動間隔<select id="chordStep"><option value="half">半拍</option><option value="beat">一拍</option><option value="two">兩拍</option><option value="measure" selected>一小節</option><option value="custom">自訂</option></select></label><label id="customStepLabel" hidden>自訂拍數<input id="customChordStep" value="1/2" maxlength="32" placeholder="例如 1/3"></label></div>
+    <div class="chord-library" aria-labelledby="chordLibraryHeading">
+      <div class="section-title"><h3 id="chordLibraryHeading">本曲和弦</h3><span id="chordLibraryCount" class="badge"></span></div>
+      <p id="chordLibraryEmpty">尚無和弦</p>
+      <div id="chordChoices" class="chord-choices" role="group" aria-label="選用本曲和弦"></div>
+    </div>
+    <div class="custom-chord-row"><label>其他和弦<input id="chordText" maxlength="32" placeholder="例如 F#m7、C/E"></label><button id="applyChordBtn">套用</button><button id="deleteChordBtn" class="text-danger">刪除</button></div>
+    <details class="paste-details"><summary>編輯和弦庫</summary>
+      <label>和弦清單<textarea id="preparedChords" rows="3" maxlength="4224" placeholder="C Am F G C/E Dm7 G7"></textarea></label><button id="saveChordLibraryBtn" class="full">儲存清單</button>
+    </details>
+    <details id="chordAdvanced" class="paste-details"><summary>進階設定</summary>
+      <div class="checks"><label><input id="chordAutoAdvance" type="checkbox">套用後自動前進</label></div>
+      <div class="two"><label>第幾大拍<input id="chordBeat" type="number" min="1" max="4" step="1" value="1"></label><label>拍內位置<select id="chordPart"><option value="0">拍頭</option></select></label></div>
+      <button id="clearChordBtn" class="full">清空名稱</button>
+    </details>
+  </section>
+  <section id="measureEditor" class="panel-section">
+    <div class="section-title"><h2>小節</h2><span id="barLabel" class="badge">1</span></div>
+    <div class="two"><label>左側小節線<select id="leftBarline"><option value="normal">普通</option><option value="double">雙線</option><option value="final">終止線</option><option value="repeat-start">開始反覆</option><option value="repeat-end">結束反覆</option></select></label><label>右側小節線<select id="barline"><option value="normal">普通</option><option value="double">雙線</option><option value="final">終止線</option><option value="repeat-start">開始反覆</option><option value="repeat-end">結束反覆</option></select></label></div>
+    <label>反覆結尾<select id="endingSelect"><option value="">新增一房／二房</option></select></label>
+    <label>房子編號<select id="endingNumber"><option value="1">一房（1.）</option><option value="2">二房（2.）</option></select></label>
+    <div class="two"><label>起始小節<input id="endingFrom" type="number" min="1" value="1" step="1"></label><label>結束小節<input id="endingTo" type="number" min="1" value="1" step="1"></label></div>
+    <div class="button-row"><button id="applyEndingBtn">套用房子</button><button id="removeEndingBtn" disabled>移除房子</button></div>
+    <p class="field-hint">一房／二房以完整小節為範圍；反覆起訖請搭配左右小節線設定。刪除房子的起點或終點小節會移除括線，可復原。</p>
+    <div class="button-row"><button id="copyBarBtn">複製本小節</button><button id="deleteBarBtn" class="text-danger">刪除本小節</button></div>
+    <details class="paste-details"><summary>複製／貼上多個小節</summary>
+      <div class="two"><label>複製起始小節<input id="copyBarFrom" type="number" min="1" value="1" step="1"></label><label>複製結束小節<input id="copyBarTo" type="number" min="1" value="1" step="1"></label></div>
+      <button id="copyMeasuresBtn" class="full">複製小節範圍</button>
+      <p id="measureClipboardStatus" class="selection-summary" role="status">尚未複製小節</p>
+      <label>目標小節<input id="pasteBarTarget" type="number" min="1" value="1" step="1"></label>
+      <div class="button-row"><button id="pasteMeasuresBtn" disabled>在目標後完整插入</button><button id="pasteChordsBtn" disabled>從目標起僅貼和弦</button></div>
+      
+    </details>
+    <details id="measureAdvanced" class="paste-details"><summary>進階設定</summary>
+    <div class="two"><label>小節拍號<select id="measureMeter"><option value="">沿用前方拍號</option><option>2/4</option><option>3/4</option><option>4/4</option><option>6/8</option><option>9/8</option><option>12/8</option></select></label><label>套用範圍<select id="measureMeterScope"><option value="single">只改本小節</option><option value="following" selected>從本小節開始</option></select></label></div>
+    <label>弱起容量（四分音符拍）<input id="pickupBeats" type="number" min="0" step="any" placeholder="0 為完整小節"></label>
+    
+    <label>段落註記<input id="section" maxlength="40" placeholder="主歌、B、間奏…"></label>
+    <label>本小節之後<select id="breakAfter"><option value="">自動排版</option><option value="line">換行</option><option value="page">換頁</option></select></label>
+    </details>
+  </section>
+</div>
+<div id="panel-details" role="tabpanel" aria-labelledby="tab-details" hidden>  <div class="panel-heading"><h2>樂曲資訊</h2></div>
+  <label>曲名<input id="title" maxlength="200" data-meta="title"></label>
+  <label>副標題<input id="subtitle" maxlength="200" data-meta="subtitle" placeholder="曲風、備註或演出資訊"></label>
+  <div class="two"><label>作詞<input id="lyricist" maxlength="200" data-meta="lyricist"></label><label>作曲<input id="composer" maxlength="200" data-meta="composer"></label></div>
+  <div class="three"><label>調性（大調／小調）<select id="key" data-meta="key"><optgroup label="大調"><option value="C">C 大調</option><option value="Db">Db 大調</option><option value="D">D 大調</option><option value="Eb">Eb 大調</option><option value="E">E 大調</option><option value="F">F 大調</option><option value="Gb">Gb 大調</option><option value="G">G 大調</option><option value="Ab">Ab 大調</option><option value="A">A 大調</option><option value="Bb">Bb 大調</option><option value="B">B 大調</option></optgroup><optgroup label="小調"><option value="Cm">Cm 小調</option><option value="C#m">C#m 小調</option><option value="Dm">Dm 小調</option><option value="Ebm">Ebm 小調</option><option value="Em">Em 小調</option><option value="Fm">Fm 小調</option><option value="F#m">F#m 小調</option><option value="Gm">Gm 小調</option><option value="G#m">G#m 小調</option><option value="Am">Am 小調</option><option value="Bbm">Bbm 小調</option><option value="Bm">Bm 小調</option></optgroup></select></label><label>曲首拍號<select id="beats"><option value="2/4">2 / 4</option><option value="3/4">3 / 4</option><option value="4/4">4 / 4</option><option value="6/8">6 / 8</option><option value="9/8">9 / 8</option><option value="12/8">12 / 8</option></select></label><label><span id="tempoCaption">♩ 速度</span><input id="tempo" type="number" min="30" max="240" data-meta="tempo"></label></div>
+  
+  
+  <section class="panel-section">
+    <h2>版面設定</h2>
+    <div class="two"><label>每行最多小節<select id="barsPerLine" data-setting="barsPerLine"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>音符字級<select id="noteSize" data-setting="noteSize"><option>22</option><option>24</option><option>26</option><option>28</option><option>30</option><option>32</option><option>36</option></select></label></div>
+    <div class="two"><label>歌詞字級<select id="lyricSize" data-setting="lyricSize"><option>14</option><option>16</option><option>18</option><option>20</option><option>22</option><option>24</option></select></label><label>額外行距<select id="lineGap" data-setting="lineGap"><option value="0">範例緊湊（預設）</option><option value="16">增加 16</option><option value="32">增加 32</option><option value="48">增加 48</option></select></label></div>
+    
+  </section>
+</div>
+</div>
+</aside>
+<div id="workspaceDivider" class="workspace-divider" role="separator" tabindex="0" aria-label="調整輸入區與譜面寬度，雙擊恢復各半" aria-orientation="vertical" aria-controls="stage" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" title="拖曳調整寬度；雙擊恢復各半"></div>
+<main class="stage" id="stage">
+  <div class="stage-toolbar"><div class="history-actions"><button id="undoBtn" aria-label="復原">↶ 復原</button><button id="redoBtn" aria-label="重做">↷ 重做</button></div><span id="saveStatus" role="status">本機草稿</span><div class="zoom-controls"><button id="zoomOutBtn" aria-label="縮小譜面">−</button><output id="zoomLabel">90%</output><button id="zoomInBtn" aria-label="放大譜面">＋</button><button id="fitBtn">符合寬度</button></div></div>
+  <div class="editing-tools"><div class="mode-toolbar" aria-label="編輯模式">
+    <div class="mode-buttons" role="group" aria-label="選擇編輯模式"><button id="modeMelody" data-editor-mode="melody" aria-pressed="true">旋律</button><button id="modeChord" data-editor-mode="chord" aria-pressed="false">和弦</button><button id="modeLyric" data-editor-mode="lyric" aria-pressed="false">歌詞</button><button id="modeMeasure" data-editor-mode="measure" aria-pressed="false">小節</button></div>
+    <button id="addBarBtn" class="primary" title="+">＋新增小節</button><button id="scoreSettingsBtn">曲目／版面</button><strong id="modeLabel" class="sr-only">旋律編輯</strong>
+  </div>
+  <div class="entry-toolbar" aria-label="高速輸入">
+    <button id="singleTripletBtn">單次三連音</button><button id="continuousTripletBtn" aria-pressed="false">連續三連音</button>
+    <label><input id="autoBars" type="checkbox" checked>自動加小節</label><button id="exitEntryBtn" hidden>退出</button>
+    <button id="retryEntryBtn" hidden>重試寫入</button><output id="entryStatus" aria-live="polite">一般輸入</output><span id="pendingPreview"></span>
+  </div>
+  </div>
+  <div class="status-strip"><span id="scoreSummary"></span><span id="fileStatus" role="status">尚未連結本機檔案</span><button id="cancelSpanBtn" hidden>取消弧線</button><span id="status" role="status" aria-live="polite" hidden></span></div>
+  <div id="pages" tabindex="-1" class="pages" aria-label="樂譜預覽"></div>
+  <details class="validation" aria-label="節奏檢查"><summary>節奏檢查 <span id="validationSummary"></span></summary><div id="warnings"></div></details>
+</main>
+</div>
+<dialog id="helpDialog" aria-labelledby="manualTitle"><form method="dialog"><button class="close" aria-label="關閉說明書">×</button><h2 id="manualTitle">說明書／快捷鍵</h2><p id="helpCurrentMode"></p><p id="modeHelp"></p>
+<nav class="manual-nav" aria-label="說明書章節"><a href="#manual-melody">旋律</a><a href="#manual-chord">和弦</a><a href="#manual-lyric">歌詞</a><a href="#manual-measure">小節</a></nav>
+<section id="manual-melody"><p>[／]：逐級降低／提高八度，最多上下三個八度。Shift+A：低兩個八度；Shift+D：高兩個八度。A／S／D：低八度／中央／高八度。</p><h3>旋律</h3><dl><dt>1–7／0</dt><dd>音高／休止符</dd><dt>Q W E R T Y</dt><dd>全、二分、四分、八分、十六分、三十二分音符</dd><dt>*／數字鍵盤乘號</dt><dd>輸入 × 打音，沿用目前時值；文字欄維持正常輸入</dd><dt>U／Shift+U</dt><dd>單次／持續八分三連音</dd><dt>.／−</dt><dd>附點／延長上一音；三連音內延長一個三連音單位</dd><dt>A S D</dt><dd>低、中央、高八度</dd><dt>F G H</dt><dd>升、降、還原；重按相同鍵清除</dd><dt>Z／X</dt><dd>延音線／圓滑線：選起點後選終點</dd><dt>方向鍵</dt><dd>左右前後音，上下前後譜行；加 Shift 多選</dd><dt>B／Shift+B</dt><dd>普通／雙小節線，並前往下一小節</dd><dt>Enter</dt><dd>在目前小節後換行</dd><dt>Backspace</dt><dd>刪除選取；輸入中的三連音退回一單位</dd><dt>Insert</dt><dd>切換改音、插入、改音後前進</dd></dl>
+<p>新曲從插入音符開始。已寫好的旋律可點音改音；改音保留時值與歌詞。</p><p>三連音例：U 1 2 3 為三等分；U 1 − 2 為長短；U 1 2 − 為短長；U 1 0 3 含休止符。完整三單位才寫入一組，結束後恢復原時值。</p><p id="tripletState"></p></section>
+<section id="manual-chord"><h3>和弦</h3><dl><dt>C／Esc</dt><dd>進入和弦／返回旋律</dd><dt>1／2／3／4</dt><dd>間隔：半拍／一拍／兩拍／一小節</dd><dt>左右鍵</dt><dd>按目前間隔移動</dd><dt>上下鍵</dt><dd>前後譜行的對應拍位</dd><dt>Shift+左右</dt><dd>前後小節起點</dd><dt>Delete</dt><dd>刪除目前拍點和弦</dd><dt>Enter</dt><dd>輸入其他和弦名稱，再 Enter 套用</dd></dl>
+<p>點和弦立即套用；同拍點自動替換。方向鍵接著移動，不必再點譜。</p><p>在「編輯和弦庫」用空白、逗號或換行準備名稱。譜上已用的和弦會自動加入。移動游標不改變和弦按鈕順序。</p><p>「自訂」間隔可填 1/4、1/3、1/2、2/3、1 或 2。預設停在原拍點；需要自動前進可到進階設定開啟。</p><p id="chordStepHint"></p><p id="meterHint"></p></section>
+<section id="manual-lyric"><h3>歌詞</h3><dl><dt>V</dt><dd>進入歌詞模式</dd><dt>Enter／Tab</dt><dd>提交此音歌詞並前進；加 Shift 返回</dd><dt>Delete</dt><dd>清空此音歌詞並移到上一個可填詞音符，可連續往前刪；只作用於目前歌詞段</dd><dt>Backspace</dt><dd>有文字時逐字刪除；空白時再按，退到上一個可填詞音符，可跨小節</dd><dt>Esc</dt><dd>提交目前歌詞並返回旋律</dd></dl><p>連續輸詞略過休止符。中文組字期間不前進。貼上整段歌詞時，中文逐字、英文以空白分詞；_ 代表歌詞延伸。</p></section>
+<section id="manual-measure"><h3>小節</h3><dl><dt>+</dt><dd>在目前小節後新增空白小節，支援 Shift+= 與數字鍵盤加號</dd><dt>左右／上下</dt><dd>前後小節／前後譜行</dd><dt>Enter／Delete</dt><dd>換行／刪除小節</dd></dl><p>新增小節按鈕固定在譜面上方。變拍號不強制換行，短行不拉寬撐滿；密集內容保留所需空間。複製、貼上與刪除在小節模式；左右小節線與一房／二房設定常駐於小節區；可新增、修改房子的起訖小節或移除括線。跨行／跨頁會延續顯示，一房末端封口、二房末端開放。拍號與套用範圍、段落與換頁在進階設定。</p><p>弱起是歌曲開頭或段落前「不足完整一小節」的拍數，不需要時保持原設定即可。</p></section>
+<section><h3>儲存與匯出</h3><dl><dt>Cmd/Ctrl+S</dt><dd>儲存回目前檔案；首次儲存選擇檔名與位置</dd><dt>Cmd/Ctrl+Z</dt><dd>復原；加 Shift 重做</dd><dt>Cmd/Ctrl+C、V、D</dt><dd>旋律片段複製、貼上、複製插入；文字欄保留原生剪貼</dd></dl><p>支援直接寫入的瀏覽器中，用「開啟」選取專案後，「儲存」會寫回原檔；「另存新檔」可另選位置並切換為後續儲存目標。重新整理後需重新開啟檔案；不支援時改為下載副本，狀態列會提示。瀏覽器草稿與本機檔案分開保存。</p><p>先完成或取消未完成三連音，再存檔或匯出。新版專案使用第 4 版格式，保留一房／二房及打音；仍可開啟第 1～3 版舊檔。請使用新版編輯器開啟新檔。調性可選大調或小調；大調標為 1 = 主音，小調標為 6 = 主音（例如 Am 顯示 6 = A）。切換調性只更新標示，旋律與和弦保持原樣。含小調的專案請使用支援小調的新版編輯器開啟。</p><p>PDF 選 A4、100% 並關閉頁首頁尾。PNG 由相同譜面輸出白底影像，不含編輯游標。</p></section><button class="primary full">關閉說明書</button></form></dialog>
+<dialog id="pendingDialog" aria-labelledby="pendingTitle"><h2 id="pendingTitle">三連音尚未完成</h2><p id="pendingMessage"></p><p>這組仍是暫存內容，尚未寫進樂譜。可繼續補完，或取消本組再執行剛才的操作。Backspace 可逐步退回輸入。</p><div class="button-row"><button id="keepPendingBtn">繼續補完</button><button id="discardPendingBtn" class="text-danger">取消本組並繼續</button></div></dialog>
+<dialog id="pngDialog" aria-labelledby="pngTitle"><h2 id="pngTitle">匯出譜面 PNG</h2><p>每次下載一頁，使用白色背景。多頁譜面可分別選頁下載。</p><div class="two"><label>頁碼<select id="pngPage"></select></label><label>解析度<select id="pngScale"><option value="2">2 倍 · 1588 × 2246</option><option value="3">3 倍 · 2382 × 3369</option></select></label></div><p id="pngStatus" role="status"></p><div class="button-row"><button id="pngCloseBtn">取消</button><button id="downloadPngBtn" class="primary">下載 PNG</button></div></dialog>
+<div id="printPages" aria-hidden="true"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

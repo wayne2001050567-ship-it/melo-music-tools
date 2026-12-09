@@ -1,0 +1,687 @@
+{
+  "format": "melo-jianpu",
+  "version": 1,
+  "meta": {
+    "title": "微光練習曲",
+    "subtitle": "MELO. 原創示範・旋律與文字皆為編輯器測試素材",
+    "composer": "MELO.",
+    "lyricist": "MELO.",
+    "key": "C",
+    "beats": 4,
+    "tempo": 80
+  },
+  "settings": {
+    "barsPerLine": 4,
+    "noteSize": 28,
+    "lineGap": 16,
+    "lyricSize": 18
+  },
+  "measures": [
+    {
+      "id": "1d7891c8-ddd6-45ed-88c9-706f5fe3aa3f",
+      "notes": [
+        {
+          "id": "a906c997-c22a-4c7b-acde-c21e26e9b14c",
+          "degree": 1,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "迎",
+            "舊稿"
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "957d22e2-7883-49cf-b69d-03190d1b3e10",
+          "degree": 2,
+          "octave": 0,
+          "accidental": "",
+          "value": 8,
+          "dotted": false,
+          "lyrics": [
+            "著",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "4801330a-ab5f-4a66-88de-6a61d7585871",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 8,
+          "dotted": false,
+          "lyrics": [
+            "微",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "5aab5de6-21a7-49d7-a1c7-6232d66d4129",
+          "degree": 5,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "光",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "3a9ae655-68ff-44c7-8c64-708c316fff06",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "走",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "normal",
+      "breakAfter": "",
+      "section": "A"
+    },
+    {
+      "id": "22aad2a8-9389-48c3-b2b6-4eab04ec497e",
+      "notes": [
+        {
+          "id": "1b767f3b-d9fb-4da8-b45d-0f9a8359c77c",
+          "degree": 2,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "風",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "644103b6-2601-4cb7-970a-e378cf273889",
+          "degree": 1,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "輕",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "db7d2189-6a1e-4d69-b482-254fc4a5b741",
+          "degree": 6,
+          "octave": -1,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "輕",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "ab1d33d9-6ed8-43b6-92f2-dcfe3789afd3",
+          "degree": 5,
+          "octave": -1,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "吹",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "normal",
+      "breakAfter": "",
+      "section": ""
+    },
+    {
+      "id": "f4e4f9c6-2b6c-4cfe-af1d-522916ed28f2",
+      "notes": [
+        {
+          "id": "d826365f-8c44-4783-ae5d-88af777614c9",
+          "degree": 1,
+          "octave": 0,
+          "accidental": "",
+          "value": 8,
+          "dotted": false,
+          "lyrics": [
+            "把",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "6a6ddf9f-3710-4bb2-9532-d31c11033a15",
+          "degree": 2,
+          "octave": 0,
+          "accidental": "",
+          "value": 8,
+          "dotted": false,
+          "lyrics": [
+            "心",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "fb394fb8-d41e-41ea-baa8-df1ae60a0c50",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "唱",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "5a7a168b-3d69-41e7-85e5-8f64dfbc6ce8",
+          "degree": 5,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "成",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "3ca2e261-8592-4650-900c-82394f145099",
+          "degree": 6,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "歌",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "normal",
+      "breakAfter": "",
+      "section": ""
+    },
+    {
+      "id": "0aec88a2-65c1-4542-bfcf-e3cc40304a62",
+      "notes": [
+        {
+          "id": "ad8755b6-c5d2-413b-bf0f-eeb85a99caa5",
+          "degree": 5,
+          "octave": 0,
+          "accidental": "",
+          "value": 2,
+          "dotted": false,
+          "lyrics": [
+            "慢",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "97e5c873-02bc-4567-9f4a-542e5bce626e",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "聽",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "79d461df-5f44-4367-ad90-d18a81da8618",
+          "degree": 0,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "normal",
+      "breakAfter": "line",
+      "section": ""
+    },
+    {
+      "id": "c04e9959-906a-4811-816b-11f6221ae6aa",
+      "notes": [
+        {
+          "id": "a1dcd513-beb2-4b47-a903-3a225dc63ae0",
+          "degree": 6,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "每",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "4d5b507b-3112-4425-8ce8-e1fee6b13552",
+          "degree": 5,
+          "octave": 0,
+          "accidental": "",
+          "value": 8,
+          "dotted": false,
+          "lyrics": [
+            "個",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "865b43be-551f-4be1-b9d1-e3dbcb28b56c",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 8,
+          "dotted": false,
+          "lyrics": [
+            "小",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "57dc626b-6d59-4033-9b29-cc88e1fab7de",
+          "degree": 2,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "節",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "e02f7623-cabc-4f0f-8391-6e1e8bdf893f",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "裡",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "normal",
+      "breakAfter": "",
+      "section": "B"
+    },
+    {
+      "id": "b00893d3-abe8-4b27-b0b2-09dbb0eaaa2a",
+      "notes": [
+        {
+          "id": "c20a4aa2-557d-4bd9-a31f-faf147a1ba63",
+          "degree": 5,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "都",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "d2582465-a94c-4d50-a3ab-ac8195d662f1",
+          "degree": 6,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "有",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "bf27a040-1495-423b-9c5d-fcf0e5c3e792",
+          "degree": 1,
+          "octave": 1,
+          "accidental": "",
+          "value": 2,
+          "dotted": false,
+          "lyrics": [
+            "光",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "normal",
+      "breakAfter": "",
+      "section": ""
+    },
+    {
+      "id": "6089e00a-5d60-4555-ae0d-ba6c4b135fb9",
+      "notes": [
+        {
+          "id": "9cb958c7-b60a-4f00-a5de-612e667c22eb",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 16,
+          "dotted": false,
+          "lyrics": [
+            "讓",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "2f90ce50-3429-4487-ac1d-eb5b461c240a",
+          "degree": 2,
+          "octave": 0,
+          "accidental": "",
+          "value": 16,
+          "dotted": false,
+          "lyrics": [
+            "心",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "f2f37f57-1095-4ae5-8ef1-b17e7641f291",
+          "degree": 1,
+          "octave": 0,
+          "accidental": "",
+          "value": 8,
+          "dotted": false,
+          "lyrics": [
+            "跟",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "1f214aab-954d-4559-80f2-ed6310ad4f7a",
+          "degree": 2,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "著",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "48ead4df-b855-4636-a483-08f98a4210e4",
+          "degree": 5,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "旋",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        },
+        {
+          "id": "8a3eb82f-cd77-41eb-b584-8b9525e4fee4",
+          "degree": 3,
+          "octave": 0,
+          "accidental": "",
+          "value": 4,
+          "dotted": false,
+          "lyrics": [
+            "律",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "normal",
+      "breakAfter": "",
+      "section": ""
+    },
+    {
+      "id": "c4e005c3-ad40-416d-9f42-a4040d99b0fd",
+      "notes": [
+        {
+          "id": "5eb11530-e5c5-4b6e-9b67-d44987b9e874",
+          "degree": 1,
+          "octave": 0,
+          "accidental": "",
+          "value": 1,
+          "dotted": false,
+          "lyrics": [
+            "飛",
+            ""
+          ],
+          "extends": [
+            false,
+            false
+          ],
+          "breakBeam": false
+        }
+      ],
+      "barline": "final",
+      "breakAfter": "",
+      "section": ""
+    }
+  ],
+  "harmonies": [
+    {
+      "id": "aa477263-44fa-4c14-8872-88cb5c29ee62",
+      "measureId": "1d7891c8-ddd6-45ed-88c9-706f5fe3aa3f",
+      "onset": 24,
+      "text": "C"
+    },
+    {
+      "id": "89ca888c-962f-41d5-b6e0-f199eb1de2cb",
+      "measureId": "22aad2a8-9389-48c3-b2b6-4eab04ec497e",
+      "onset": 0,
+      "text": "Am"
+    },
+    {
+      "id": "c59bbc1f-a7e3-48d5-b7a1-985b6d44c3c9",
+      "measureId": "f4e4f9c6-2b6c-4cfe-af1d-522916ed28f2",
+      "onset": 0,
+      "text": "F"
+    },
+    {
+      "id": "88e9b370-f3aa-4a44-8d21-d210412a0dbb",
+      "measureId": "0aec88a2-65c1-4542-bfcf-e3cc40304a62",
+      "onset": 0,
+      "text": "G"
+    },
+    {
+      "id": "7b03be18-8ece-4e3e-b4a2-c262800ac200",
+      "measureId": "c04e9959-906a-4811-816b-11f6221ae6aa",
+      "onset": 0,
+      "text": "Am"
+    },
+    {
+      "id": "23ec57ce-251c-4a3a-8546-95fe83cb2912",
+      "measureId": "b00893d3-abe8-4b27-b0b2-09dbb0eaaa2a",
+      "onset": 0,
+      "text": "F"
+    },
+    {
+      "id": "ff5bcdf5-08d1-4c31-8257-f0c774875f26",
+      "measureId": "6089e00a-5d60-4555-ae0d-ba6c4b135fb9",
+      "onset": 0,
+      "text": "G7"
+    },
+    {
+      "id": "537f452b-cc65-4e9f-a06b-b15ea328e971",
+      "measureId": "c4e005c3-ad40-416d-9f42-a4040d99b0fd",
+      "onset": 0,
+      "text": "C"
+    }
+  ],
+  "spans": [
+    {
+      "id": "a1e3bb7a-04f4-443c-a252-e6ee6795acad",
+      "type": "slur",
+      "start": "957d22e2-7883-49cf-b69d-03190d1b3e10",
+      "end": "4801330a-ab5f-4a66-88de-6a61d7585871"
+    }
+  ]
+}

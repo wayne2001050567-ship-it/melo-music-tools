@@ -1,0 +1,31 @@
+// Disposable profile: this suite replaces its draft, never a user's project file.
+import {newScore,newMeasure,newNote} from '../js/model.js';
+const logs=[],assert=(v,m)=>{if(!v)throw Error(m);},out=document.getElementById('results');
+const test=async(name,run)=>{try{await run();logs.push('PASS '+name);}catch(e){logs.push('FAIL '+name+': '+e.message);}out.textContent=logs.join('\n');};
+localStorage.removeItem('melo-jianpu-draft-v1');
+const frame=document.getElementById('app');await new Promise(r=>{frame.onload=r;frame.src='../';});
+const w=frame.contentWindow,d=w.document,$=id=>d.getElementById(id),errors=[];w.confirm=()=>true;w.showOpenFilePicker=undefined;w.showSaveFilePicker=undefined;
+w.addEventListener('error',e=>errors.push(e.message));w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+let blob;const create=w.URL.createObjectURL.bind(w.URL);w.URL.createObjectURL=b=>{if(b.type==='application/json')blob=b;return create(b);};w.HTMLAnchorElement.prototype.click=function(){};
+const capture=async()=>{$('saveBtn').click();return JSON.parse(await blob.text());};
+const key=(value,target=$('pages'),options={})=>target.dispatchEvent(new w.KeyboardEvent('keydown',{key:value,bubbles:true,cancelable:true,...options}));
+const change=(id,value)=>{$(id).value=String(value);$(id).dispatchEvent(new w.Event('change',{bubbles:true}));};
+const selected=()=>$('pages').querySelector('.note-target.selected')?.dataset.noteId||null;
+const cursor=()=>$('pages').querySelector('.time-cursor')?.dataset.cursorMeasure;
+const select=id=>$('pages').querySelector(`[data-note-id="${id}"]`).dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+function fixture(){const s=newScore();s.measures=Array.from({length:6},()=>({...newMeasure(),notes:[newNote(1),newNote(0),newNote('x'),newNote(4)]}));return s;}
+const load=async s=>{const transfer=new w.DataTransfer();transfer.items.add(new w.File([JSON.stringify(s)],'navigation.melojianpu'));$('fileInput').files=transfer.files;await $('fileInput').onchange();};
+await test('已選取音符跨小節左右移動，仍包含休止與打音',async()=>{const s=fixture();await load(s);select(s.measures[3].notes[0].id);key('ArrowLeft');assert(selected()===s.measures[2].notes[3].id,'跨小節往左錯誤');key('ArrowRight');key('ArrowRight');assert(selected()===s.measures[3].notes[1].id,'略過休止');key('ArrowRight');assert(selected()===s.measures[3].notes[2].id,'略過打音');});
+await test('新增空白小節後往左，回到前一小節最後一音',async()=>{const s=fixture();await load(s);select(s.measures[3].notes[0].id);$('addBarBtn').click();assert(!selected(),'新增小節仍有音符選取');key('ArrowLeft');assert(selected()===s.measures[3].notes.at(-1).id,'跳回曲首而非前一小節');});
+await test('新增空白小節後往右，前往後方最近的音符',async()=>{const s=fixture();await load(s);select(s.measures[3].notes[0].id);$('addBarBtn').click();key('ArrowRight');assert(selected()===s.measures[4].notes[0].id,'未移至後方小節');});
+const fill=async()=>{const s=fixture();s.measures[3].notes=[];await load(s);select(s.measures[2].notes.at(-1).id);change('inputMode','insert');change('duration',4);for(const n of ['1','2','3','4'])key(n);const saved=await capture();assert(!selected()&&cursor()===s.measures[4].id,'未進入下一小節拍頭');return saved;};
+await test('填滿小節自動前進後，往左回到剛輸入的末音',async()=>{const s=await fill();key('ArrowLeft');assert(selected()===s.measures[3].notes.at(-1).id,'自動前進後左鍵跳回曲首');});
+await test('填滿小節自動前進後，往右選取目前小節第一音',async()=>{const s=await fill();key('ArrowRight');assert(selected()===s.measures[4].notes[0].id,'自動前進後右鍵跳回曲首');});
+await test('B 結束小節及 Enter 換行後，往左仍回到相鄰前音',async()=>{for(const end of ['b','Enter']){const s=fixture();s.measures[4].notes=[];await load(s);select(s.measures[3].notes.at(-1).id);key(end);key('ArrowLeft');assert(selected()===s.measures[3].notes.at(-1).id,end+' 後方向鍵錯誤');}});
+await test('連續空白小節往左／右，選最近的前音／後音',async()=>{const s=fixture();s.measures[2].notes=[];s.measures[3].notes=[];s.measures[4].notes=[];await load(s);select(s.measures[1].notes.at(-1).id);key('b');key('ArrowLeft');assert(selected()===s.measures[1].notes.at(-1).id,'往左跳過最近前音');key('b');key('ArrowRight');assert(selected()===s.measures[5].notes[0].id,'往右未略過空白小節');});
+await test('曲首空白往左不前進，曲尾空白往右不回曲首',async()=>{const s=fixture();s.measures[0].notes=[];s.measures[5].notes=[];await load(s);key('ArrowLeft');assert(!selected()&&cursor()===s.measures[0].id,'曲首往左卻前進');select(s.measures[4].notes.at(-1).id);key('b');key('ArrowRight');assert(!selected()&&cursor()===s.measures[5].id,'曲尾往右回曲首：'+JSON.stringify({selected:selected(),cursor:cursor(),expected:s.measures[5].id}));});
+await test('空白小節 Shift+左先定位，再繼續擴展選取',async()=>{const s=fixture();s.measures[4].notes=[];await load(s);select(s.measures[3].notes[3].id);key('b');key('ArrowLeft',$('pages'),{shiftKey:true});assert(selected()===s.measures[3].notes[3].id,'Shift 定位錯誤');key('ArrowLeft',$('pages'),{shiftKey:true});assert(selected()===s.measures[3].notes[2].id&&$('rangeLabel').textContent==='已選 2 音','Shift 未擴展選取');});
+await test('空白譜行上下移動後，左右仍依新位置前進',async()=>{const s=fixture();s.settings.barsPerLine=2;s.measures[2].notes=[];s.measures[3].notes=[];await load(s);select(s.measures[0].notes[0].id);key('ArrowDown');assert(!selected(),'空白譜行不應選取其他音符');key('ArrowLeft');assert(selected()===s.measures[1].notes.at(-1).id,'空白譜行往左錯誤');});
+await test('方向鍵不改動歌曲資料，文字欄與中文組字保留原行為',async()=>{const s=fixture();await load(s);const before=JSON.stringify(await capture());select(s.measures[3].notes[0].id);const id=selected();key('ArrowLeft',$('pages'),{isComposing:true});assert(selected()===id,'中文組字誤移動');$('modeLyric').click();const event=key('ArrowLeft',$('lyric1'));assert(!event.defaultPrevented&&selected()===id,'攔截文字方向鍵');$('modeMelody').click();for(const value of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'])key(value);assert(JSON.stringify(await capture())===before,'方向鍵更動歌曲內容');});
+await test('全曲空白時方向鍵不產生音符或錯誤',async()=>{const s=fixture();for(const b of s.measures)b.notes=[];await load(s);for(const value of ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'])key(value);assert(!selected()&&(await capture()).measures.every(b=>!b.notes.length),'空白曲被改動');assert(!errors.length,errors.join('; '));});
+const failed=logs.filter(l=>l.startsWith('FAIL')).length;out.textContent=`${logs.length-failed}/${logs.length} 通過\n`+logs.join('\n');document.title=failed?'FAIL':'PASS';

@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>變拍與短行自製驗證譜</title><style>body{margin:0;background:#eee}svg{display:block;background:white;width:794px;height:1123px}@page{size:A4;margin:0}@media print{body{background:white}svg{width:210mm;height:297mm;break-after:page}}</style><div id="proof"></div><script type="module">
+import {newScore,newMeasure,newNote,uid} from '../js/model.js';
+import {renderScore} from '../js/render.js';
+const d=newScore();d.meta.title='變拍與短行檢查';d.meta.subtitle='自製測試譜';d.measures=Array.from({length:9},()=>newMeasure());
+d.measures.forEach((b,i)=>{b.notes=Array.from({length:i===1?2:4},(_,j)=>newNote(j+1,{octave:j===0?-2:j===1?2:0,value:4,lyrics:['測試'[j%2],'']}));d.harmonies.push({id:uid(),measureId:b.id,onset:0,text:'C'});});
+d.measures[1].meter={beats:2,beatUnit:4};d.measures[2].meter={beats:4,beatUnit:4};d.measures[4].breakAfter='line';document.getElementById('proof').append(...renderScore(d,{print:true}).pages);
+</script></html>
